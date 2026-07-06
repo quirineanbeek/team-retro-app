@@ -14,7 +14,7 @@ import RhythmResetSection from '@/components/sections/RhythmResetSection';
 import CommitmentsSection from '@/components/sections/CommitmentsSection';
 import AccountabilitySection from '@/components/sections/AccountabilitySection';
 import ClosingSection from '@/components/sections/ClosingSection';
-import PremiumLobby from '@/components/PremiumLobby';
+import SimpleLobby from '@/components/SimpleLobby';
 import ParticipantsBar from '@/components/ParticipantsBar';
 import AgendaHome from '@/components/AgendaHome';
 import NavigationButtons from '@/components/NavigationButtons';
@@ -89,7 +89,7 @@ export default function Home() {
 
   if (showLobby || !session) {
     return (
-      <PremiumLobby
+      <SimpleLobby
         participants={session?.participants || []}
         onJoin={handleJoin}
         onStart={handleStartRetro}

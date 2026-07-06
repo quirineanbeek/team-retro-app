@@ -80,14 +80,10 @@ export default function PremiumLobby({
         <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-10 blur-3xl" style={{ background: AH_COLORS.feedback.success.default }} />
 
         <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easing }}
-          >
+          <div>
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.6 }}
               className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-8"
@@ -104,7 +100,7 @@ export default function PremiumLobby({
 
             {/* Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: easing }}
               className="text-7xl md:text-8xl font-bold mb-6 tracking-tight"
@@ -118,7 +114,7 @@ export default function PremiumLobby({
 
             {/* Subtitle */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8, ease: easing }}
               className="text-2xl mb-12 max-w-2xl mx-auto"
@@ -129,7 +125,7 @@ export default function PremiumLobby({
 
             {/* CTA */}
             <motion.button
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.6, ease: easing }}
               whileHover={{ scale: 1.05 }}
@@ -156,7 +152,7 @@ export default function PremiumLobby({
     return (
       <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: AH_COLORS.background.secondary }}>
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 1, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: easing }}
           className="w-full max-w-md"
@@ -262,7 +258,7 @@ export default function PremiumLobby({
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 1, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="w-full max-w-4xl relative z-10"
         >
@@ -285,7 +281,7 @@ export default function PremiumLobby({
               {EMOJI_GRID.map((emoji, i) => (
                 <motion.button
                   key={i}
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 1, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: i * 0.01 }}
                   whileHover={{ scale: 1.2, rotate: [0, -5, 5, 0] }}
@@ -323,7 +319,7 @@ export default function PremiumLobby({
     return (
       <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: AH_COLORS.background.secondary }}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
@@ -409,7 +405,7 @@ export default function PremiumLobby({
       <div className="min-h-screen relative z-10 flex items-center justify-center">
         {/* Header - Top */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 1, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="absolute top-16 left-0 right-0 text-center"
         >
@@ -438,7 +434,7 @@ export default function PremiumLobby({
         {/* Reveal Button - Center */}
         {participants.length > 0 && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 1, scale: 0.9 }}
             animate={{ opacity: 1, scale: [1, 1.05, 1] }}
             transition={{
               scale: {
@@ -607,7 +603,7 @@ export default function PremiumLobby({
         {/* Start Button - Bottom Right */}
         {isFacilitator && participants.length >= 1 && (
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 1, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             className="absolute bottom-8 right-8"
           >
