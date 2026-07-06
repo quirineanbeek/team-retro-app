@@ -64,12 +64,15 @@ export default function Home() {
       }
     } else {
       // Others join as participants
-      const participantId = addParticipant(name, icebreaker);
-      // Update with photo
+      const participantId = addParticipant(name);
+      // Update with icebreaker and photo
       const updatedSession = useRetroStore.getState().session;
-      if (updatedSession && photo) {
+      if (updatedSession) {
         const participant = updatedSession.participants.find(p => p.id === participantId);
-        if (participant) participant.photo = photo;
+        if (participant) {
+          participant.icebreaker = icebreaker;
+          if (photo) participant.photo = photo;
+        }
       }
     }
     setHasJoined(true);
@@ -195,15 +198,27 @@ export default function Home() {
             )}
 
             {session.currentSection === 'where-we-meet' && (
-              <CollaborationMapSection
-                topics={session.data.whereWeMeet.overlapAreas}
-                currentUserId={currentUserId}
-                onAddTopic={addCollaborationTopic}
-                onMoveTopic={moveCollaborationTopic}
-                onRemoveTopic={removeCollaborationTopic}
-                onContinue={handleContinueSection}
-                facilitatorMode={currentUserId === session.participants[0].id}
-              />
+              <div className="min-h-screen p-6 flex items-center justify-center" style={{ marginTop: '200px' }}>
+                <div className="text-center">
+                  <h2 className="text-3xl font-bold mb-4" style={{ color: AH_COLORS.action.primary }}>
+                    🤝 Where We Meet
+                  </h2>
+                  <p className="text-lg mb-8" style={{ color: AH_COLORS.foreground.secondary }}>
+                    Map the overlap areas - where our work touches
+                  </p>
+                  <button
+                    onClick={handleContinueSection}
+                    className="px-8 py-4 rounded-xl font-bold text-lg"
+                    style={{
+                      background: AH_COLORS.action.primary,
+                      color: 'white',
+                      boxShadow: '0 4px 20px rgba(0, 173, 230, 0.4)'
+                    }}
+                  >
+                    Continue →
+                  </button>
+                </div>
+              </div>
             )}
 
             {session.currentSection === 'synthesis' && (
@@ -237,7 +252,7 @@ export default function Home() {
 
             {session.currentSection === 'commitments' && (
               <CommitmentsSection
-                commitments={session.data.commitments.brainstorm}
+                commitments={session.data.commitments.brainstorm as any}
                 currentUserId={currentUserId}
                 currentUserName={currentUserName}
                 onAddIdea={addCommitmentIdea}
@@ -252,7 +267,7 @@ export default function Home() {
 
             {session.currentSection === 'accountability' && (
               <AccountabilitySection
-                commitments={session.data.commitments.brainstorm.filter(c => c.phase === 'built')}
+                commitments={session.data.commitments.selected as any}
                 checkInDate={session.data.accountability.checkInDate || null}
                 onSetCheckInDate={setCheckInDate}
                 onContinue={handleContinueSection}
